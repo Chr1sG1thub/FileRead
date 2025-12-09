@@ -16,7 +16,17 @@ document.getElementById('fileInput').addEventListener('change', async (event) =>
   try {
     const text = await file.text();
     const json = JSON.parse(text);
-    const outputText = json.text || 'No "text" property found';
+    
+    let outputText;
+    if (Array.isArray(json)) {
+      // JSON is an array - join all elements as strings
+      outputText = json.join('\n');
+    } else if (json.text) {
+      // JSON has a text property
+      outputText = json.text;
+    } else {
+      outputText = 'No recognizable text content found';
+    }
     
     document.getElementById('output').value = outputText;
   } catch (error) {
