@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>FileRead</title>
+</head>
+
+<body>
+<input type="file" id="fileInput" accept=".json">
+<textarea id="output" rows="10" cols="50"></textarea>
+
+<script>
+document.getElementById('fileInput').addEventListener('change', async (event) => {
+  const file = event.target.files[0];
+  if (!file) return;
+  
+  try {
+    const text = await file.text();
+    const json = JSON.parse(text);
+    const outputText = json.text || 'No "text" property found';
+    
+    document.getElementById('output').value = outputText;
+  } catch (error) {
+    console.error('Error reading JSON:', error);
+    document.getElementById('output').value = 'Error: Invalid JSON or file read failed';
+  }
+});
+</script>
+</body>
+
+</html>
